@@ -1,20 +1,385 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Qur'an Tile - Kebijakan Privasi</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qur'an Tile — Kebijakan Privasi & Syarat Penggunaan</title>
   <style>
-    body { font-family: sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #1e293b; }
-    h1, h2 { color: #065f46; }
+    :root {
+      --primary: #065f46;
+      --primary-light: #ecfdf5;
+      --accent: #d97706;
+      --text: #1e293b;
+      --muted: #64748b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #064e3b, #065f46);
+      color: #ffffff;
+      padding: 32px 28px;
+      border-radius: 16px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 25px -5px rgba(6, 95, 70, 0.2);
+    }
+
+    header .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fde68a;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.4px;
+    }
+
+    header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 15px;
+      color: #d1fae5;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      background: var(--card);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .lang-switch {
+      display: flex;
+      gap: 6px;
+      background: var(--card);
+      padding: 5px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    .updated {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 18px;
+      color: var(--primary);
+      margin-top: 24px;
+      margin-bottom: 8px;
+    }
+
+    h2:first-of-type {
+      margin-top: 0;
+    }
+
+    p {
+      margin-bottom: 12px;
+      font-size: 15px;
+    }
+
+    ul {
+      margin: 8px 0 16px 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    .highlight-box {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .hidden {
+      display: none;
+    }
   </style>
 </head>
 <body>
-  <h1>Qur'an Tile</h1>
-  <p>Aplikasi edukasi gamifikasi hafalan Al-Qur'an 30 Juz dan Hadits Shahih.</p>
-  <h2>Kebijakan Privasi (Privacy Policy)</h2>
-  <p>Aplikasi Qur'an Tile mengumpulkan informasi dasar akun (nama, alamat email, dan nomor telepon) semata-mata untuk keperluan autentikasi pengguna dan validasi token lisensi aplikasi. Kami tidak menjual atau membagikan data pribadi pengguna kepada pihak ketiga mana pun.</p>
-  <p>Kontak Pengembang: <strong>nuchanubaidillah@gmail.com</strong></p>
+  <div class="container">
+    <header>
+      <div class="badge">LEGAL &amp; DOKUMENTASI RESMI</div>
+      <h1>Qur'an Tile</h1>
+      <p id="header-subtitle">Aplikasi Edukasi Gamifikasi Hafalan Al-Qur'an 30 Juz &amp; Hadits Shahih</p>
+    </header>
+
+    <div class="toolbar">
+      <div class="tabs">
+        <button class="tab-btn active" id="btn-privacy" onclick="switchDoc('privacy')">Kebijakan Privasi</button>
+        <button class="tab-btn" id="btn-terms" onclick="switchDoc('terms')">Syarat Penggunaan</button>
+      </div>
+      <div class="lang-switch">
+        <button class="lang-btn active" id="lang-id" onclick="switchLang('id')">🇮🇩 ID</button>
+        <button class="lang-btn" id="lang-en" onclick="switchLang('en')">🇬🇧 EN</button>
+      </div>
+    </div>
+
+    <!-- KONTEN BAHASA INDONESIA -->
+    <div id="content-id">
+      <div id="privacy-id" class="card">
+        <div class="updated">Terakhir diperbarui: <strong>2 Desember 2026</strong></div>
+
+        <h2>1. Pendahuluan</h2>
+        <p>Kebijakan Privasi ini menjelaskan bagaimana aplikasi <strong>Qur'an Tile</strong> ("Kami") mengumpulkan, menggunakan, menyimpan, dan melindungi informasi pribadi pengguna saat menggunakan aplikasi mobile Qur'an Tile.</p>
+
+        <h2>2. Data yang Kami Kumpulkan</h2>
+        <p>Untuk menyediakan layanan autentikasi akun, aktivasi lisensi resmi, dan sinkronisasi progres hafalan lintas perangkat, Kami mengumpulkan data terbatas berikut:</p>
+        <ul>
+          <li><strong>Informasi Akun:</strong> Nama tampilan, alamat email (termasuk melalui autentikasi Google Sign-In), dan nomor telepon yang Anda daftarkan secara sukarela.</li>
+          <li><strong>Data Lisensi:</strong> Status aktivasi token lisensi unik yang terhubung dengan akun Anda.</li>
+          <li><strong>Data Progres Pembelajaran:</strong> Catatan streak hafalan, jumlah bintang pencapaian, posisi ayat terakhir dibaca, serta preferensi tema dan bahasa aplikasi.</li>
+          <li><strong>Foto Profil Lokal:</strong> Jika Anda memilih foto profil dari galeri/kamera perangkat, gambar tersebut disimpan secara lokal di penyimpanan internal perangkat Anda.</li>
+        </ul>
+
+        <h2>3. Tujuan Penggunaan Data</h2>
+        <ul>
+          <li>Memverifikasi identitas pengguna dan mencegah penyalahgunaan token lisensi.</li>
+          <li>Menyimpan dan memulihkan progres hafalan secara otomatis apabila Anda berganti perangkat atau memasang ulang aplikasi.</li>
+          <li>Memberikan dukungan teknis apabila pengguna mengalami kendala akses akun.</li>
+        </ul>
+
+        <div class="highlight-box">
+          <strong>Komitmen Privasi:</strong> Qur'an Tile <strong>tidak menampilkan iklan</strong>, tidak melacak aktivitas pengguna di luar aplikasi, dan <strong>tidak menjual, menyewakan, atau membagikan</strong> data pribadi pengguna kepada pihak ketiga mana pun.
+        </div>
+
+        <h2>4. Penyimpanan &amp; Keamanan Data</h2>
+        <p>Seluruh komunikasi antara aplikasi dan server backend dienkripsi menggunakan protokol HTTPS/TLS. Kata sandi dan kode token lisensi disimpan dalam bentuk terenkripsi (<em>cryptographic hash</em>) sehingga tidak dapat dibaca secara langsung.</p>
+
+        <h2>5. Hak Pengguna &amp; Penghapusan Akun</h2>
+        <p>Anda berhak memperbarui nama profil melalui menu Pengaturan di dalam aplikasi, atau mengajukan permintaan penghapusan akun beserta seluruh data progres yang tersimpan di server dengan menghubungi kontak pengembang di bawah ini.</p>
+
+        <h2>6. Kontak Pengembang</h2>
+        <p>Jika Anda memiliki pertanyaan terkait Kebijakan Privasi ini, silakan hubungi kami melalui email: <strong>nuchanubaidillah@gmail.com</strong></p>
+      </div>
+
+      <div id="terms-id" class="card hidden">
+        <div class="updated">Terakhir diperbarui: <strong>2 Desember 2026</strong></div>
+
+        <h2>1. Penerimaan Syarat</h2>
+        <p>Dengan mengunduh, menginstal, mengaktifkan lisensi, atau menggunakan aplikasi <strong>Qur'an Tile</strong>, Anda menyatakan telah membaca, memahami, dan menyetujui seluruh Syarat Penggunaan ini.</p>
+
+        <h2>2. Lisensi Penggunaan Pribadi</h2>
+        <ul>
+          <li>Setiap kode token aktivasi berlaku untuk <strong>1 (satu) akun pengguna resmi</strong> untuk penggunaan pribadi dan non-komersial.</li>
+          <li>Pengguna dilarang memperjualbelikan ulang file instalasi (APK), membongkar kode aplikasi (<em>reverse engineering</em>), atau menyebarluaskan kode token lisensi secara tidak sah.</li>
+        </ul>
+
+        <h2>3. Sumber Konten Keagamaan</h2>
+        <ul>
+          <li>Teks Al-Qur'an, terjemahan Bahasa Indonesia, serta <strong>Tafsir Ringkas</strong> merujuk pada publikasi resmi <strong>Kementerian Agama Republik Indonesia (Kemenag RI)</strong>.</li>
+          <li>Terjemahan Bahasa Inggris merujuk pada terjemahan <em>Sahih International</em>, sedangkan audio murottal bersumber dari rekaman qari terverifikasi.</li>
+          <li>Materi kuis dan gamifikasi disusun sebagai sarana bantu murojaah dan pembelajaran mandiri, bukan pengganti bimbingan langsung guru/ulama bersanad.</li>
+        </ul>
+
+        <h2>4. Ketersediaan Layanan</h2>
+        <p>Fitur baca Al-Qur'an, tafsir, audio yang telah diunduh, dan permainan dapat digunakan sepenuhnya secara <strong>offline</strong>. Koneksi internet hanya diperlukan saat proses login pertama kali, aktivasi token lisensi, pengunduhan audio Juz baru, dan sinkronisasi progres ke cloud.</p>
+
+        <h2>5. Perubahan Ketentuan</h2>
+        <p>Kami dapat memperbarui Syarat Penggunaan ini sewaktu-waktu seiring pembaruan fitur aplikasi. Perubahan akan ditampilkan pada halaman ini dengan tanggal pembaruan terbaru.</p>
+      </div>
+    </div>
+
+    <!-- ENGLISH CONTENT -->
+    <div id="content-en" class="hidden">
+      <div id="privacy-en" class="card">
+        <div class="updated">Last updated: <strong>December 2, 2026</strong></div>
+
+        <h2>1. Introduction</h2>
+        <p>This Privacy Policy explains how <strong>Qur'an Tile</strong> ("We", "Our") collects, uses, stores, and protects your personal information when using the Qur'an Tile mobile application.</p>
+
+        <h2>2. Information We Collect</h2>
+        <p>To provide account authentication, license activation, and cross-device progress synchronization, we collect only the following essential information:</p>
+        <ul>
+          <li><strong>Account Information:</strong> Display name, email address (including via Google Sign-In), and phone number voluntarily provided during registration.</li>
+          <li><strong>License Information:</strong> Activation status of your unique license token linked to your account.</li>
+          <li><strong>Learning Progress Data:</strong> Memorization streaks, earned achievement stars, last read verse position, and app language/theme preferences.</li>
+          <li><strong>Local Profile Photo:</strong> Any profile picture selected from your device gallery or camera is stored locally on your device's internal storage.</li>
+        </ul>
+
+        <h2>3. How We Use Information</h2>
+        <ul>
+          <li>To authenticate your account and validate your official application license.</li>
+          <li>To back up and restore your memorization progress when switching or reinstalling on a new device.</li>
+          <li>To provide customer support when requested.</li>
+        </ul>
+
+        <div class="highlight-box">
+          <strong>Privacy Commitment:</strong> Qur'an Tile contains <strong>no advertisements</strong>, does not track users across external apps or websites, and <strong>never sells, rents, or shares</strong> personal data with third parties.
+        </div>
+
+        <h2>4. Data Security</h2>
+        <p>All communication between the app and our backend servers is encrypted via HTTPS/TLS. Passwords and license tokens are stored using one-way cryptographic hashing.</p>
+
+        <h2>5. Your Rights &amp; Data Deletion</h2>
+        <p>You may edit your display name anytime in the app's Settings screen, or request permanent deletion of your account and cloud progress data by contacting us below.</p>
+
+        <h2>6. Contact Us</h2>
+        <p>For privacy-related inquiries, contact us at: <strong>nuchanubaidillah@gmail.com</strong></p>
+      </div>
+
+      <div id="terms-en" class="card hidden">
+        <div class="updated">Last updated: <strong>December 2, 2026</strong></div>
+
+        <h2>1. Acceptance of Terms</h2>
+        <p>By installing, activating, or using <strong>Qur'an Tile</strong>, you agree to be bound by these Terms of Use.</p>
+
+        <h2>2. Personal License Grant</h2>
+        <ul>
+          <li>Each activation token grants a personal, non-transferable, non-commercial license for <strong>one (1) registered user account</strong>.</li>
+          <li>Redistributing the installation package (APK), reverse engineering the application, or sharing activation tokens without authorization is strictly prohibited.</li>
+        </ul>
+
+        <h2>3. Religious Content Sources</h2>
+        <ul>
+          <li>Qur'anic text, Indonesian translation, and concise tafsir reference the official publications of the <strong>Ministry of Religious Affairs of the Republic of Indonesia (Kemenag RI)</strong>.</li>
+          <li>English translations reference <em>Sahih International</em>, and audio recitations are sourced from verified reciters.</li>
+          <li>Interactive exercises are designed as supplementary study tools and do not replace guidance from qualified Islamic scholars.</li>
+        </ul>
+
+        <h2>4. Offline &amp; Online Availability</h2>
+        <p>Core reading, tafsir, downloaded audio, and gameplay features work fully <strong>offline</strong>. An internet connection is required only for initial sign-in, license activation, downloading new Juz audio packs, and cloud progress synchronization.</p>
+
+        <h2>5. Updates to Terms</h2>
+        <p>We may update these Terms of Use periodically to reflect application improvements. Updated terms will be published on this page.</p>
+      </div>
+    </div>
+
+    <footer>
+      &copy; 2026 Qur'an Tile. All rights reserved.
+    </footer>
+  </div>
+
+  <script>
+    let currentDoc = 'privacy';
+    let currentLang = 'id';
+
+    function switchDoc(doc) {
+      currentDoc = doc;
+      document.getElementById('btn-privacy').classList.toggle('active', doc === 'privacy');
+      document.getElementById('btn-terms').classList.toggle('active', doc === 'terms');
+      renderVisibility();
+    }
+
+    function switchLang(lang) {
+      currentLang = lang;
+      document.getElementById('lang-id').classList.toggle('active', lang === 'id');
+      document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+
+      if (lang === 'id') {
+        document.getElementById('header-subtitle').textContent = "Aplikasi Edukasi Gamifikasi Hafalan Al-Qur'an 30 Juz & Hadits Shahih";
+        document.getElementById('btn-privacy').textContent = "Kebijakan Privasi";
+        document.getElementById('btn-terms').textContent = "Syarat Penggunaan";
+      } else {
+        document.getElementById('header-subtitle').textContent = "Gamified 30-Juz Qur'an & Authentic Hadith Memorization App";
+        document.getElementById('btn-privacy').textContent = "Privacy Policy";
+        document.getElementById('btn-terms').textContent = "Terms of Use";
+      }
+      renderVisibility();
+    }
+
+    function renderVisibility() {
+      document.getElementById('content-id').classList.toggle('hidden', currentLang !== 'id');
+      document.getElementById('content-en').classList.toggle('hidden', currentLang !== 'en');
+
+      document.getElementById('privacy-id').classList.toggle('hidden', currentDoc !== 'privacy');
+      document.getElementById('terms-id').classList.toggle('hidden', currentDoc !== 'terms');
+      document.getElementById('privacy-en').classList.toggle('hidden', currentDoc !== 'privacy');
+      document.getElementById('terms-en').classList.toggle('hidden', currentDoc !== 'terms');
+    }
+  </script>
 </body>
 </html>
- 
