@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Apal Qur'an — Kebijakan Privasi &amp; Syarat Penggunaan</title>
+  <title>Apal Qur'an — Kebijakan Privasi, Syarat Penggunaan &amp; Komunitas</title>
+  <link rel="icon" type="image/jpeg" href="Apal%20Qur%27an.jpg" />
   <style>
     :root {
       --primary: #065f46;
@@ -31,40 +32,56 @@
     }
 
     .container {
-      max-width: 820px;
+      max-width: 840px;
       margin: 0 auto;
     }
 
     header {
       background: linear-gradient(135deg, #064e3b, #065f46);
       color: #ffffff;
-      padding: 32px 28px;
+      padding: 28px;
       border-radius: 16px;
       margin-bottom: 24px;
       box-shadow: 0 10px 25px -5px rgba(6, 95, 70, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 20px;
     }
 
-    header .badge {
+    .brand-logo {
+      width: 88px;
+      height: 88px;
+      object-fit: cover;
+      border-radius: 16px;
+      background: #ffffff;
+      padding: 4px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+      flex-shrink: 0;
+    }
+
+    .header-text .badge {
       display: inline-block;
       background: rgba(255, 255, 255, 0.16);
       color: #fde68a;
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 11px;
+      font-weight: 700;
       padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 10px;
-      letter-spacing: 0.4px;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
     }
 
-    header h1 {
+    .header-text h1 {
       font-size: 28px;
       font-weight: 700;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
+      line-height: 1.2;
     }
 
-    header p {
-      font-size: 15px;
+    .header-text p {
+      font-size: 14px;
       color: #d1fae5;
+      margin: 0;
     }
 
     .toolbar {
@@ -78,7 +95,8 @@
 
     .tabs {
       display: flex;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 6px;
       background: var(--card);
       padding: 6px;
       border-radius: 12px;
@@ -177,6 +195,72 @@
       font-size: 14px;
     }
 
+    /* Grid Sub-Grup Komunitas */
+    .subgroup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 20px 0;
+    }
+
+    .subgroup-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 16px;
+      text-align: center;
+      background: #f8fafc;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .subgroup-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    .subgroup-card img {
+      width: 112px;
+      height: 112px;
+      object-fit: cover;
+      border-radius: 50%;
+      background: #ffffff;
+      padding: 4px;
+      border: 2px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .subgroup-card h3 {
+      font-size: 16px;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .subgroup-card p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 0;
+      line-height: 1.5;
+    }
+
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #16a34a;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 12px 24px;
+      border-radius: 10px;
+      margin-top: 8px;
+      transition: background 0.2s ease;
+    }
+
+    .wa-btn:hover {
+      background: #15803d;
+    }
+
     footer {
       text-align: center;
       margin-top: 28px;
@@ -187,20 +271,31 @@
     .hidden {
       display: none;
     }
+
+    @media (max-width: 560px) {
+      header {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <div class="badge">LEGAL &amp; DOKUMENTASI RESMI</div>
-      <h1>Apal Qur'an</h1>
-      <p id="header-subtitle">Qur'an, Hadith, &amp; Prayers Memorization — Aplikasi Edukasi Hafalan Al-Qur'an 30 Juz &amp; Hadits Shahih</p>
+      <img src="Apal%20Qur%27an.jpg" alt="Logo Apal Qur'an" class="brand-logo" />
+      <div class="header-text">
+        <div class="badge">LEGAL &amp; DOKUMENTASI RESMI</div>
+        <h1>Apal Qur'an</h1>
+        <p id="header-subtitle">Qur'an, Hadith, &amp; Prayers Memorization — Aplikasi Edukasi Hafalan Al-Qur'an 30 Juz &amp; Hadits Shahih</p>
+      </div>
     </header>
 
     <div class="toolbar">
       <div class="tabs">
         <button class="tab-btn active" id="btn-privacy" onclick="switchDoc('privacy')">Kebijakan Privasi</button>
         <button class="tab-btn" id="btn-terms" onclick="switchDoc('terms')">Syarat Penggunaan</button>
+        <button class="tab-btn" id="btn-community" onclick="switchDoc('community')">Komunitas</button>
       </div>
       <div class="lang-switch">
         <button class="lang-btn active" id="lang-id" onclick="switchLang('id')">🇮🇩 ID</button>
@@ -271,6 +366,35 @@
         <h2>5. Perubahan Ketentuan</h2>
         <p>Kami dapat memperbarui Syarat Penggunaan ini sewaktu-waktu seiring pembaruan fitur aplikasi. Perubahan akan ditampilkan pada halaman ini dengan tanggal pembaruan terbaru.</p>
       </div>
+
+      <div id="community-id" class="card hidden">
+        <h2>Komunitas Resmi Apal Qur'an</h2>
+        <p>Bergabunglah bersama sesama pengguna <strong>Apal Qur'an</strong> di Komunitas WhatsApp resmi untuk berdiskusi, mendapatkan info pembaruan fitur, bantuan aktivasi, serta saling menyemangati dalam menjaga hafalan dan tilawah harian.</p>
+
+        <div class="subgroup-grid">
+          <div class="subgroup-card">
+            <img src="Apal%20Qur%27an%20-%20Pejuang%20Hafalan.jpg" alt="Pejuang Hafalan Apal Qur'an" />
+            <h3>Pejuang Hafalan</h3>
+            <p>Ruang berbagi target hafalan, tips murojaah, dan saling menyemangati menjaga streak harian.</p>
+          </div>
+          <div class="subgroup-card">
+            <img src="Apal%20Qur%27an%20-%20Rutin%20Tilawah.jpg" alt="Rutin Tilawah Apal Qur'an" />
+            <h3>Rutin Tilawah</h3>
+            <p>Grup khusus menjaga konsistensi bacaan Al-Qur'an harian (One Day One Juz / khataman bersama).</p>
+          </div>
+          <div class="subgroup-card">
+            <img src="Apal%20Qur%27an%20-%20Belajar%20Ngaji.jpg" alt="Belajar Ngaji Apal Qur'an" />
+            <h3>Belajar Ngaji</h3>
+            <p>Ruang ramah bagi pemula untuk belajar membaca Al-Qur'an dari dasar serta diskusi tanya jawab.</p>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 12px;">
+          <a href="https://chat.whatsapp.com/EGw2VJJogr27AVhXlftHhg" target="_blank" rel="noopener noreferrer" class="wa-btn">
+            Gabung Komunitas WhatsApp
+          </a>
+        </div>
+      </div>
     </div>
 
     <!-- ENGLISH CONTENT -->
@@ -336,6 +460,35 @@
         <h2>5. Updates to Terms</h2>
         <p>We may update these Terms of Use periodically to reflect application improvements. Updated terms will be published on this page.</p>
       </div>
+
+      <div id="community-en" class="card hidden">
+        <h2>Official Apal Qur'an Community</h2>
+        <p>Join fellow <strong>Apal Qur'an</strong> learners in our official WhatsApp Community for app updates, support, and daily encouragement in Qur'an memorization and recitation.</p>
+
+        <div class="subgroup-grid">
+          <div class="subgroup-card">
+            <img src="Apal%20Qur%27an%20-%20Pejuang%20Hafalan.jpg" alt="Memorization Warriors" />
+            <h3>Pejuang Hafalan</h3>
+            <p>Share memorization goals, revision (murojaah) tips, and stay motivated to keep your daily streak.</p>
+          </div>
+          <div class="subgroup-card">
+            <img src="Apal%20Qur%27an%20-%20Rutin%20Tilawah.jpg" alt="Daily Recitation" />
+            <h3>Rutin Tilawah</h3>
+            <p>Dedicated subgroup for consistent daily Qur'an reading (One Day One Juz &amp; group khatam).</p>
+          </div>
+          <div class="subgroup-card">
+            <img src="Apal%20Qur%27an%20-%20Belajar%20Ngaji.jpg" alt="Learn to Recite" />
+            <h3>Belajar Ngaji</h3>
+            <p>A welcoming space for beginners learning to read the Qur'an from the basics.</p>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 12px;">
+          <a href="https://chat.whatsapp.com/EGw2VJJogr27AVhXlftHhg" target="_blank" rel="noopener noreferrer" class="wa-btn">
+            Join WhatsApp Community
+          </a>
+        </div>
+      </div>
     </div>
 
     <footer>
@@ -351,6 +504,7 @@
       currentDoc = doc;
       document.getElementById('btn-privacy').classList.toggle('active', doc === 'privacy');
       document.getElementById('btn-terms').classList.toggle('active', doc === 'terms');
+      document.getElementById('btn-community').classList.toggle('active', doc === 'community');
       renderVisibility();
     }
 
@@ -363,10 +517,12 @@
         document.getElementById('header-subtitle').textContent = "Qur'an, Hadith, & Prayers Memorization — Aplikasi Edukasi Hafalan Al-Qur'an 30 Juz & Hadits Shahih";
         document.getElementById('btn-privacy').textContent = "Kebijakan Privasi";
         document.getElementById('btn-terms').textContent = "Syarat Penggunaan";
+        document.getElementById('btn-community').textContent = "Komunitas";
       } else {
         document.getElementById('header-subtitle').textContent = "Qur'an, Hadith, & Prayers Memorization — Gamified 30-Juz Qur'an & Authentic Hadith App";
         document.getElementById('btn-privacy').textContent = "Privacy Policy";
         document.getElementById('btn-terms').textContent = "Terms of Use";
+        document.getElementById('btn-community').textContent = "Community";
       }
       renderVisibility();
     }
@@ -377,8 +533,11 @@
 
       document.getElementById('privacy-id').classList.toggle('hidden', currentDoc !== 'privacy');
       document.getElementById('terms-id').classList.toggle('hidden', currentDoc !== 'terms');
+      document.getElementById('community-id').classList.toggle('hidden', currentDoc !== 'community');
+
       document.getElementById('privacy-en').classList.toggle('hidden', currentDoc !== 'privacy');
       document.getElementById('terms-en').classList.toggle('hidden', currentDoc !== 'terms');
+      document.getElementById('community-en').classList.toggle('hidden', currentDoc !== 'community');
     }
   </script>
 </body>
